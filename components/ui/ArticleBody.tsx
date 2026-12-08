@@ -37,7 +37,6 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
     );
   },
 
-  // на телефоне широкая таблица прокручивается вбок, а не ломает страницу
   table: ({ node, nodesToJSX }: any) => (
     <div className="my-8 overflow-x-auto rounded-[12px] border border-bg-country-border">
       <table className="w-full min-w-[520px] border-collapse text-left text-[12px] xl:text-[15px]">

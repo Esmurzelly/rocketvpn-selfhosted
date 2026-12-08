@@ -1,4 +1,3 @@
-// lib/pages.ts
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
@@ -10,13 +9,12 @@ import { fillTokens, fillLexical } from "@/lib/tokens";
 
 const fetchPage = unstable_cache(
   async (slug: string): Promise<Page | null> => {
-    //console.log("[db] page:", slug); // раскомментируйте для проверки кеша
     const payload = await getPayload({ config });
     const res = await payload.find({
       collection: "pages",
       where: { slug: { equals: slug } },
       limit: 1,
-      depth: 1, // подтягивает картинку Open Graph
+      depth: 1, 
     });
     return res.docs[0] ?? null;
   },
@@ -24,7 +22,6 @@ const fetchPage = unstable_cache(
   { tags: ["pages", "media"], revalidate: 3600 },
 );
 
-// cache не даёт читать одну страницу дважды за один запрос
 export const getPage = cache((slug: string) => fetchPage(slug));
 
 export function toFaqItems(faq: Page["faq"]): FaqItem[] {

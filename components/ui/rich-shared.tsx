@@ -35,7 +35,6 @@ export const richConverters: JSXConvertersFunction<any> = ({ defaultConverters }
     );
   },
 
-  // широкая таблица прокручивается вбок внутри своего блока, страница не ломается
   table: ({ node, nodesToJSX }: any) => (
     <div
       className="my-8 overflow-x-auto rounded-[12px] border border-bg-country-border"
@@ -62,7 +61,6 @@ export const richConverters: JSXConvertersFunction<any> = ({ defaultConverters }
   },
 });
 
-// оформление таблиц: подключается к обёртке текста
 export const tableClasses = `
   [&_table]:text-[12px] xl:[&_table]:text-[15px]
   [&_td]:min-w-[110px] [&_td]:border [&_td]:border-bg-country-border [&_td]:px-3 [&_td]:py-2 [&_td]:text-left [&_td]:align-top

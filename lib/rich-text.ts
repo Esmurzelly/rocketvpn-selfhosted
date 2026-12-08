@@ -10,9 +10,7 @@ type Options = { images?: boolean };
 export const contentEditor = ({ images = false }: Options = {}) =>
   lexicalEditor({
     features: ({ defaultFeatures }) => [
-      // стандартные возможности без собственных вариантов заголовков и загрузки
       ...defaultFeatures.filter((f) => !["heading", "upload"].includes(f.key)),
-      // H1 в тексте не нужен: у страницы или статьи он уже есть
       HeadingFeature({ enabledHeadingSizes: ["h2", "h3"] }),
       EXPERIMENTAL_TableFeature(),
       ...(images

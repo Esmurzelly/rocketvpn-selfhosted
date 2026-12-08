@@ -5,24 +5,21 @@ import { useEffect, useId, useRef, useState } from "react";
 
 const DURATION = 1800;
 
-// Геометрия циферблата в координатах SVG
 const CX = 110;
 const CY = 112.1;
 const RADIUS = 88.5;
 
-// Диапазон, по которому движется стрелка и растёт заливка
 const START_ANGLE = 180;
 const END_ANGLE = 60;
 
-// Деления занимают всю дугу
 const DIAL_START = 175;
 const DIAL_END = 5;
 const TICK_COUNT = 17;
 const TICK_OUTER_RADIUS = 82;
 const TICK_INNER_RADIUS = 76;
 const TICK_COLOR = "#FFFFFF";
-const TICK_OPACITY_REACHED = 0.55; // стрелка уже прошла деление
-const TICK_OPACITY_IDLE = 0.16; // ещё не прошла
+const TICK_OPACITY_REACHED = 0.55; 
+const TICK_OPACITY_IDLE = 0.16; 
 
 function getSectorPath(progress: number) {
     if (progress <= 0) return "";
@@ -45,7 +42,6 @@ function getSectorPath(progress: number) {
     `;
 }
 
-// Считаем один раз, а не на каждом кадре анимации
 const TICKS = Array.from({ length: TICK_COUNT }, (_, i) => {
     const angle = DIAL_START - (i * (DIAL_START - DIAL_END)) / (TICK_COUNT - 1);
     const rad = angle * (Math.PI / 180);
@@ -62,7 +58,6 @@ const TICKS = Array.from({ length: TICK_COUNT }, (_, i) => {
 export default function Speedometer() {
     const containerRef = useRef<HTMLDivElement>(null);
     const [progress, setProgress] = useState(0);
-    // useId возвращает значение с двоеточиями, а для url(#...) они не нужны
     const gradientId = `sector-fill-${useId().replace(/:/g, "")}`;
 
     useEffect(() => {
@@ -116,7 +111,6 @@ export default function Speedometer() {
     }, []);
 
     const needleAngle = -90 + progress * 120;
-    // тот же угол стрелки в градусах окружности (180 слева, 0 справа)
     const needleDegrees = START_ANGLE - progress * (START_ANGLE - END_ANGLE);
 
     return (
@@ -125,7 +119,6 @@ export default function Speedometer() {
             aria-hidden="true"
             className="relative mx-auto aspect-[220/118] w-full max-w-[300px] xl:w-[300px] xl:max-w-none"
         >
-            {/* Основа спидометра без стрелки и заливки */}
             <Image
                 src="/images/speedometer-base.png"
                 alt=""
@@ -134,7 +127,6 @@ export default function Speedometer() {
                 className="object-contain"
             />
 
-            {/* Анимированная заливка */}
             <svg
                 viewBox="0 0 220 118"
                 className="pointer-events-none absolute inset-0 z-10 h-full w-full opacity-30"
@@ -151,7 +143,6 @@ export default function Speedometer() {
                 <path d={getSectorPath(progress)} fill={`url(#${gradientId})`} />
             </svg>
 
-            {/* Циферблат: деления по всей дуге */}
             <svg
                 viewBox="0 0 220 118"
                 className="pointer-events-none absolute inset-0 z-[15] h-full w-full"
@@ -178,7 +169,6 @@ export default function Speedometer() {
                 })}
             </svg>
 
-            {/* Стрелка */}
             <div
                 className="absolute z-20"
                 style={{
@@ -196,7 +186,6 @@ export default function Speedometer() {
                 />
             </div>
 
-            {/* Центральная точка стрелки */}
             <div
                 className="absolute z-30 size-[7px] rounded-full bg-[#F04B2B]"
                 style={{

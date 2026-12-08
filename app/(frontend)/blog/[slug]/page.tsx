@@ -24,7 +24,6 @@ export default async function PostPage({ params }: Props) {
   const post = await getPost(slug, isEnabled);
 
   if (!post) {
-    // сюда попадёт и старый адрес статьи, у которого есть переадресация
     const to = await findRedirect(`/blog/${slug}`);
     if (to) permanentRedirect(to);
     notFound();

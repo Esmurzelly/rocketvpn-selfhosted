@@ -10,7 +10,7 @@ const fetchPublishedPost = unstable_cache(
       collection: "posts",
       where: { and: [{ slug: { equals: slug } }, { _status: { equals: "published" } }] },
       limit: 1,
-      depth: 2, // обложка и картинки внутри текста
+      depth: 2,
     });
     return res.docs[0] ?? null;
   },
@@ -19,7 +19,6 @@ const fetchPublishedPost = unstable_cache(
 );
 
 export const getPost = cache(async (slug: string, draft = false) => {
-  // черновики для предпросмотра никогда не кешируются
   if (draft) {
     const payload = await getPayload({ config });
     const res = await payload.find({
