@@ -19,7 +19,6 @@ export const revalidateAfterChange =
   (...tags: string[]): CollectionAfterChangeHook =>
   ({ doc, previousDoc, context }) => {
     if (context?.disableRevalidate) return doc;
-    // черновик, который никогда не был опубликован, сайт не касается
     if (doc._status && doc._status !== "published" && previousDoc?._status !== "published") return doc;
     expireTags(tags);
     return doc;

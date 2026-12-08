@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: isProd
       ? {
           userAgent: "*",
-          allow: ["/", "/api/media/"],
+          allow: ["/", "/api/media/"], 
           disallow: ["/admin", "/api/"],
         }
       : { userAgent: "*", disallow: "/" },

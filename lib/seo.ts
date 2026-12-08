@@ -20,7 +20,6 @@ export async function buildMetadata(slug: string): Promise<Metadata> {
     description,
     keywords: page.seo?.keywords || undefined,
     alternates: { canonical },
-    // undefined не перекрывает настройку из layout
     robots: page.seo?.noindex ? { index: false, follow: false } : undefined,
     openGraph: {
       title: page.og?.title || title,

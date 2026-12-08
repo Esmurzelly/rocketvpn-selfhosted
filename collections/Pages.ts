@@ -42,7 +42,6 @@ export const Pages: CollectionConfig = {
         if (!/^[a-z0-9-]+$/.test(slug)) return "Допустимы только строчные латинские буквы, цифры и дефис";
         if (RESERVED_SLUGS.includes(slug)) return "Этот адрес зарезервирован, выберите другой";
 
-        // адрес страниц, подключённых в коде, менять нельзя
         if (id) {
           const current = await req.payload.findByID({ collection: "pages", id, depth: 0, req });
           if (LOCKED_SLUGS.includes(current.slug) && current.slug !== slug) {
@@ -50,7 +49,6 @@ export const Pages: CollectionConfig = {
           }
         }
 
-        // дубль
         const { totalDocs } = await req.payload.count({
           collection: "pages",
           where: { slug: { equals: slug }, ...(id ? { id: { not_equals: id } } : {}) },

@@ -16,7 +16,6 @@ export default async function Pricing() {
       </h2>
 
       <div className="mt-6 xl:mt-10">
-        {/* <PricingPlans /> */}
         <PricingPlans plans={plans} trialUrl={settings.trialUrl} />
         
         <div className="mt-8 xl:mt-5 grid gap-4 xl:flex xl:flex-row xl:justify-between xl:items-center xl:gap-[20px]">

@@ -15,7 +15,6 @@ export const Posts: CollectionConfig = {
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "slug", "_status", "publishedAt"],
-    // предпросмотр рядом с формой: телефон и компьютер
     livePreview: {
       url: ({ data }) => previewUrl(data?.slug),
       breakpoints: [
@@ -23,11 +22,9 @@ export const Posts: CollectionConfig = {
         { label: "Компьютер", name: "desktop", width: 1440, height: 900 },
       ],
     },
-    // кнопка «Предпросмотр» в новой вкладке
     preview: (doc) => previewUrl(doc?.slug as string | undefined),
   },
   access: {
-    // без входа видны только опубликованные
     read: ({ req }) => (req.user ? true : { _status: { equals: "published" } }),
   },
   versions: {

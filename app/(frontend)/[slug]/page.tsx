@@ -11,7 +11,7 @@ import { findRedirect } from "@/lib/redirects";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamic = "force-dynamic"; // временно: каждая страница читается из базы при каждом запросе
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

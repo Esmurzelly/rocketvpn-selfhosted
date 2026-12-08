@@ -15,7 +15,7 @@ const Logo = ({ className="" }: Props) => {
             aria-label="Rocket VPN — главная"
             className={`${pill} flex min-w-[127px] items-center gap-1 xl:px-[27px] xl:py-[11px] ${className}`}
         >
-            <Image src="/icons/logo.svg" alt="logo" width={18} height={18} className="xl:w-[24px]" />
+            <Image src="/icons/logo3.svg" alt="logo" width={18} height={18} className="xl:w-[24px] rounded-full" />
             <span className="text-[14px] xl:text-[17px] font-medium">Rocket VPN</span>
         </Link>
     )

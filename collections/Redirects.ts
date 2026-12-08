@@ -10,7 +10,6 @@ export const Redirects: CollectionConfig = {
     defaultColumns: ["from", "to", "auto", "updatedAt"],
     description: "При смене адреса страницы запись создаётся автоматически. Здесь же можно добавить переадресацию вручную.",
   },
-  // публично читать не нужно: сайт обращается к базе напрямую
   access: { read: ({ req }) => Boolean(req.user) },
   fields: [
     {
@@ -25,7 +24,6 @@ export const Redirects: CollectionConfig = {
         const v = value ?? "";
         if (!PATH.test(v)) return "Формат: /адрес или /раздел/адрес (латиница, цифры, дефис)";
 
-        // на адресе, где уже есть страница, переадресация не сработает
         const parts = v.split("/").filter(Boolean);
         if (parts.length === 1) {
           const { totalDocs } = await req.payload.count({
