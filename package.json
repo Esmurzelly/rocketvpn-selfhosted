@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "generate:types": "payload generate:types",
-    "generate:importmap": "payload generate:importmap"
+    "generate:importmap": "payload generate:importmap",
+    "payload": "payload"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.93.0",
