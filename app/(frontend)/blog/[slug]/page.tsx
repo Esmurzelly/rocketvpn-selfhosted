@@ -65,7 +65,7 @@ export default async function PostPage({ params }: Props) {
               alt={cover.alt ?? ""}
               width={cover.width ?? undefined}
               height={cover.height ?? undefined}
-              className="mt-8 h-auto w-full rounded-[20px] xl:rounded-[30px]"
+              className="mt-8 h-auto max-w-full rounded-[20px] xl:rounded-[30px]"
             />
           )}
 
