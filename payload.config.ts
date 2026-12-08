@@ -4,6 +4,7 @@ import sharp from "sharp";
 import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { migrations } from "./migrations";
 import { Users } from "./collections/Users";
 import { Media } from "./collections/Media";
 import { Pages } from "./collections/Pages";
@@ -24,6 +25,7 @@ export default buildConfig({
     secret: process.env.PAYLOAD_SECRET || "",
     db: postgresAdapter({
         pool: { connectionString: process.env.DATABASE_URL_POOLED },
+        prodMigrations: migrations,
     }),
     typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
     sharp,
