@@ -103,7 +103,7 @@ export const Pages: CollectionConfig = {
               name: "ctaUrl",
               type: "text",
               label: "Ссылка кнопки «Подключить»",
-              admin: { description: "Если пусто, будет использована ссылка по умолчанию" },
+              admin: { description: "Если пусто, кнопки страницы ведут по ссылке из раздела «Ссылки кнопок»" },
             },
             { name: "content", type: "richText", label: "Текст страницы", editor: contentEditor() },
           ],

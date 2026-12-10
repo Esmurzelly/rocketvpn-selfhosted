@@ -12,7 +12,7 @@ type Props = {
 export default async function CtaFinal({
   title = "Начните пользоваться Rocket VPN уже сегодня",
   text = "Подключите быстрый и стабильный VPN для всех нужных сервисов — без сложных настроек и лишних действий",
-  href = "/",
+  href,
   buttonLabel = "Подключить VPN",
 }: Props) {
   const settings = await getSettings();
@@ -29,7 +29,7 @@ export default async function CtaFinal({
         {text}
       </p>
 
-      <ButtonLink iconBoolean href={href || settings.ctaUrl} className="mt-9 xl:mt-10 min-w-[210px] px-[26.5px] py-[25px]">
+      <ButtonLink iconBoolean href={href || settings.ctaUrl || settings.defaultButtonUrl} className="mt-9 xl:mt-10 min-w-[210px] px-[26.5px] py-[25px]">
         {buttonLabel}
       </ButtonLink>
     </section>

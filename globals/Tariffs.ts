@@ -36,7 +36,7 @@ const planGroup = (p: (typeof PLANS)[number]): Field => ({
       type: "text",
       label: "Ссылка кнопки «Перейти к оплате»",
       validate: validateLink,
-      admin: { description: "Если пусто, используется ссылка из раздела «Ссылки кнопок»" },
+      admin: { description: "Если пусто, кнопка ведёт по общей ссылке из раздела «Ссылки кнопок»" },
     },
   ]
 });

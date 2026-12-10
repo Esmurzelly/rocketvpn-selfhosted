@@ -35,7 +35,7 @@ const CtaBanner = async () => {
           </ul>
 
           <div className="mt-[40px] hidden items-center gap-[20px] xl:flex">
-            <ButtonLink iconBoolean={true} className="min-w-[237px] px-[26.5px] py-[25px]" href={settings.ctaUrl}>
+            <ButtonLink iconBoolean={true} className="min-w-[237px] px-[26.5px] py-[25px]" href={settings.ctaUrl || settings.defaultButtonUrl}>
               Подключить VPN
             </ButtonLink>
 

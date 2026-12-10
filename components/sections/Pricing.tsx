@@ -16,8 +16,11 @@ export default async function Pricing() {
       </h2>
 
       <div className="mt-6 xl:mt-10">
-        <PricingPlans plans={plans} trialUrl={settings.trialUrl} />
-        
+        <PricingPlans
+          plans={plans}
+          trialUrl={settings.trialUrl || settings.defaultButtonUrl || settings.ctaUrl || "/tarif"}
+        />
+
         <div className="mt-8 xl:mt-5 grid gap-4 xl:flex xl:flex-row xl:justify-between xl:items-center xl:gap-[20px]">
           <article
             className={`${card} bg-card-price-list isolate min-h-[288px] xl:min-h-[320px] 

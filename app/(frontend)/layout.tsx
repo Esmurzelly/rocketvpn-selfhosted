@@ -34,7 +34,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
 
       <body className="min-h-full flex flex-col overflow-x-hidden">
-        <Header loginUrl={settings.loginUrl} />
+        <Header loginUrl={settings.loginUrl || settings.defaultButtonUrl || "/"} />
         <div className="flex-1">{children}</div>
         <Footer />
       </body>
