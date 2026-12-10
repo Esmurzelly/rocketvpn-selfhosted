@@ -210,7 +210,7 @@ export interface Page {
   heroText?: string | null;
   heroPicture?: ('phone' | 'phone-2' | 'phone-3' | 'laptop' | 'laptop-2' | 'tv') | null;
   /**
-   * Если пусто, будет использована ссылка по умолчанию
+   * Если пусто, кнопки страницы ведут по ссылке из раздела «Ссылки кнопок»
    */
   ctaUrl?: string | null;
   content?: {
@@ -638,7 +638,7 @@ export interface Tariff {
      */
     oldPrice: number;
     /**
-     * Если пусто, используется ссылка из раздела «Ссылки кнопок»
+     * Если пусто, кнопка ведёт по общей ссылке из раздела «Ссылки кнопок»
      */
     payUrl?: string | null;
   };
@@ -649,7 +649,7 @@ export interface Tariff {
      */
     oldPrice: number;
     /**
-     * Если пусто, используется ссылка из раздела «Ссылки кнопок»
+     * Если пусто, кнопка ведёт по общей ссылке из раздела «Ссылки кнопок»
      */
     payUrl?: string | null;
   };
@@ -660,7 +660,7 @@ export interface Tariff {
      */
     oldPrice: number;
     /**
-     * Если пусто, используется ссылка из раздела «Ссылки кнопок»
+     * Если пусто, кнопка ведёт по общей ссылке из раздела «Ссылки кнопок»
      */
     payUrl?: string | null;
   };
@@ -671,7 +671,7 @@ export interface Tariff {
      */
     oldPrice: number;
     /**
-     * Если пусто, используется ссылка из раздела «Ссылки кнопок»
+     * Если пусто, кнопка ведёт по общей ссылке из раздела «Ссылки кнопок»
      */
     payUrl?: string | null;
   };
@@ -685,11 +685,15 @@ export interface Tariff {
 export interface SiteSetting {
   id: number;
   /**
-   * Куда ведут оранжевые кнопки на всём сайте. Для отдельной страницы можно задать свою ссылку в самой странице
+   * Используется для всех кнопок сайта, если для конкретной кнопки или страницы не задана собственная ссылка. Имеет приоритет над остальными общими ссылками.
+   */
+  defaultButtonUrl?: string | null;
+  /**
+   * Куда ведут оранжевые кнопки на всём сайте. Для отдельной страницы можно задать свою ссылку в самой странице.
    */
   ctaUrl: string;
   /**
-   * Если пусто, используется ссылка основной кнопки
+   * Если пусто, используется ссылка основной кнопки.
    */
   trialUrl?: string | null;
   loginUrl?: string | null;
@@ -738,6 +742,7 @@ export interface TariffsSelect<T extends boolean = true> {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
+  defaultButtonUrl?: T;
   ctaUrl?: T;
   trialUrl?: T;
   loginUrl?: T;

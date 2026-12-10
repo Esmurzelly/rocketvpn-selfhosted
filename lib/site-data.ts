@@ -24,12 +24,15 @@ const fetchTariffs = unstable_cache(
 
 export const getSettings = cache(async () => {
   const s = await fetchSettings();
+
   return {
-    ctaUrl: s.ctaUrl || "/tarif",
-    trialUrl: s.trialUrl || s.ctaUrl || "/tarif",
-    loginUrl: s.loginUrl || "/",
+    defaultButtonUrl: s.defaultButtonUrl || "",
+    ctaUrl: s.ctaUrl || "",
+    trialUrl: s.trialUrl || "",
+    loginUrl: s.loginUrl || "",
   };
 });
+
 
 export const getPlans = cache(async (): Promise<PlanView[]> => {
   const [data, settings] = await Promise.all([fetchTariffs(), getSettings()]);
@@ -50,7 +53,7 @@ export const getPlans = cache(async (): Promise<PlanView[]> => {
       perMonthText: rub(Math.round(price / p.months)),
       priceText: rub(price),
       oldPriceText: rub(oldPrice),
-      payUrl: g?.payUrl || settings.ctaUrl,
+      payUrl: g?.payUrl || settings.ctaUrl || settings.defaultButtonUrl || "/tarif",
     };
   });
 });

@@ -72,7 +72,7 @@ export default async function Hero({ picture = "phone", h1_string = `${'Своб
           <ButtonLink
             iconBoolean
             className="mx-auto mt-[24px] xl:mt-[34px] min-w-[203px] py-[20px] xl:mx-0 xl:px-[44px] xl:py-[25px]"
-            href={ctaHref || settings.ctaUrl}
+            href={ctaHref || settings.ctaUrl || settings.defaultButtonUrl}
           >
             Подключить бесплатно
           </ButtonLink>
